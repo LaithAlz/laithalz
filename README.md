@@ -9,6 +9,17 @@ Everything below is public and clickable.
 
 ## Projects
 
+### [jobsched](https://github.com/LaithAlz/jobsched) · Go
+A distributed job scheduler. Priority queue with FIFO tie-breaking feeding a goroutine
+worker pool, exponential-backoff retry on a sub-10s curve that Kubernetes' native `Job`
+backoff cannot express, and per-job CPU and memory limits verified at the cgroup v2 level
+by reading `memory.max` and `cpu.max` from inside the container.
+
+Benchmarking against a bare-Kubernetes control disproved my own hypothesis about the
+bottleneck: 12 to 21 seconds of pod startup, not my 38 µs/job of scheduling overhead.
+
+`Go` `Kubernetes` `client-go` `cgroup v2` `Docker` `Prometheus`
+
 ### [OnSide](https://getonside.ca) · TypeScript
 A soccer field finding app for the GTA, shipped solo to the iOS App Store, now with 50+
 signed-up users. Fastify backend with PostGIS radius search, Redis caching and row-level
@@ -31,17 +42,6 @@ fixed JWT/RBAC and input-validation defects.
 Source: [LaithAlz/HomeKept](https://github.com/LaithAlz/HomeKept)
 
 `Spring Boot` `Java 17` `PostgreSQL` `Flyway` `Testcontainers` `TanStack Start`
-
-### [jobsched](https://github.com/LaithAlz/jobsched) · Go
-A distributed job scheduler. Priority queue with FIFO tie-breaking feeding a goroutine
-worker pool, exponential-backoff retry on a sub-10s curve that Kubernetes' native `Job`
-backoff cannot express, and per-job CPU and memory limits verified at the cgroup v2 level
-by reading `memory.max` and `cpu.max` from inside the container.
-
-Benchmarking against a bare-Kubernetes control disproved my own hypothesis about the
-bottleneck: 12 to 21 seconds of pod startup, not my 38 µs/job of scheduling overhead.
-
-`Go` `Kubernetes` `client-go` `cgroup v2` `Docker` `Prometheus`
 
 ### [Stoop](https://github.com/LaithAlz/stoop-backend) · Python, TypeScript
 Tenant maintenance texts triaged by severity, with landlord-voiced replies drafted for
